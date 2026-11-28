@@ -1,79 +1,74 @@
-
 # 02 - Active Directory Deployment & Validation
 
 ## 1. Overview
 
-Active Directory Domain Services (AD DS) was deployed
-on the Windows Server 2022 virtual machine hosted
-within the TrueNAS environment.
+I installed Active Directory Domain Services (AD DS)
+on my Windows Server 2022 virtual machine running
+within TrueNAS.
 
-The server was promoted to a domain controller,
-establishing the lab.practice Active Directory domain.
+I then promoted the server to a domain controller
+and created the 'lab.practice' domain.
 
-## 2. Domain Configuration
+## 2. Domain Setup
 
-| Setting | Value |
-|---|---|
-| Domain Controller | DC01 |
-| Domain Name | lab.practice |
-| Operating System | Windows Server 2022 |
-| Domain Services | AD DS |
-| DNS | Active Directory-integrated DNS |
-| IP Address | 10.10.10.10 |
-| Network | Isolated virtual bridge |
+The following configuration was used:
 
-## 3. Validation
+- Server name: DC01
+- Operating system: Windows Server 2022
+- Domain: lab.practice
+- Domain services: Active Directory Domain Services
+- DNS: Active Directory DNS
+- IP address: 10.10.10.10
+- Network: Isolated virtual bridge
 
-The following PowerShell commands were executed
-to validate the Active Directory environment.
+## 3. Testing and Validation
 
-### Domain Information
+After setting up the domain controller, I used
+PowerShell to check that Active Directory was
+working correctly.
 
-```powershell
+I used the following commands:
+
+Check domain information-
+
 Get-ADDomain
-```
 
-### Forest Information
 
-```powershell
+check forest information-
+
 Get-ADForest
-```
 
-### Essential Services
+Check essential services-
 
-```powershell
 Get-Service NTDS,DNS,Netlogon,KDC
-```
 
-### Domain Controller Diagnostics
 
-```powershell
+Run domain controller diagnostics
+
 dcdiag
-```
 
-## 4. Validation Results
 
-All executed validation checks completed successfully.
+## 4. Results
 
-- Domain information retrieved successfully.
-- Forest information retrieved successfully.
-- Essential Active Directory services running.
-- Domain controller diagnostic checks completed.
+The checks completed successfully.
 
-## 5. Network Isolation
+- Domain and forest information displayed correctly.
+- Essential Active Directory services were running.
+- Domain controller diagnostic checks completed successfully.
 
-The virtual machine operates on an isolated
-TrueNAS bridge.
+## 5. Network Configuration
 
-This separates the lab environment from the
-household network and allows controlled testing
-of Active Directory infrastructure.
+DC01 was connected to an isolated virtual bridge
+within TrueNAS.
+
+This keeps the lab separate from my home network
+
 
 ## 6. Outcome
 
-A functional Active Directory domain controller
-has been deployed and validated.
+The Windows Server 2022 virtual machine is now
+running as a domain controller for 'lab.practice'.
 
-The environment is ready for the next stage:
-designing the Active Directory organisational
-structure and implementing identity management.
+Active Directory and DNS are working correctly,
+providing the foundation for creating users,
+organising accounts and managing permissions.
