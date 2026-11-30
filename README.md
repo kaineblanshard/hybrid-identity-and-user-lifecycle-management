@@ -20,6 +20,9 @@ I'm using:
 - A virtual machine called DC01.
 - 6GB RAM, 2 CPU cores and 80GB storage.
 - A separate network for the lab.
+- Windows 10 domain-joined Virtual Machine
+- Opnsense Fire Wall on a Virtual Machine 
+- Entra-Joined hybrid environment
 
 ## What I Want to Practise
 
@@ -53,7 +56,7 @@ I'll be using the lab to practise:
 - Group Policy
 - PowerShell
 - TrueNAS
-- Microsoft Entra ID (planned)
+- Microsoft Entra ID ( I have now set this up with Entra Connect Sync)
 
 ## Project Progress
 
@@ -61,7 +64,9 @@ I'll be using the lab to practise:
 
 I've set up the Windows Server virtual machine, installed Active Directory and started building the user and group structure.
 
-I've also set up a separate lab network and installed OPNsense to provide controlled internet access.
+I've also set up a separate lab network and installed OPNsense to provide controlled internet access
+
+I've since connected my Entra tenant to my Active Directory, and set up a windows 10 domain joined virtual machine
 
 There is still plenty to build and test, so I'll keep updating this project as I work through each stage.
 
