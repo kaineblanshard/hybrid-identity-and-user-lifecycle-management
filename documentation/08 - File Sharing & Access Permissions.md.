@@ -1,0 +1,53 @@
+# 05 - File Sharing & Access Permissions
+
+## 1. Overview
+
+I created departmental shared folders on DC01 to practise managing file access using Active Directory security groups. The plan was to test permissions using the client pc
+
+I have created the shared folders previously and configured NTFS permissions, but decided to create a new shared folder for an IT department, configured the NTFS sharing permissions and created new IT users and added them to the Global Group which is nested in the SG. 
+
+## 2. Folder Setup
+
+Created the following folders on DC01:
+
+- Sales
+- IT
+- Finance
+
+These folders were stored inside `C:\Shares` and shared over the network.
+
+## 3. Security Groups
+
+I used Global Security Groups and Domain Local Security Groups to manage access.
+
+- Global Groups were used to assign users to their departments.
+- Domain Local Groups were used to control access to the shared folders.
+- Global Groups were nested inside the relevant Domain Local Groups.
+
+## 4. Permissions Configuration
+
+Configured Advanced Sharing permissions and NTFS permissions on each departmental folder. (also disabled inheritence on these)
+
+The relevant Domain Local Groups were given the required access to their folders.
+
+NTFS permissions were configured to allow Modify access, while Administrators and SYSTEM retained Full Control.
+
+## 5. Testing
+
+I used the domain joined windows pc to test access using different user accounts.
+
+Testing included:
+
+- Sarah Jones could access the Sales share but not IT or Finance.
+- Adam White could access the IT share but not Sales or Finance.
+- John Smith was also used to test access to the IT share.
+- Adam could create and edit a test file in the IT share.
+- John could delete the test file, and the change was visible when signing back in as Adam.
+
+## 6. Results
+
+All access tests worked as expected.
+
+Users could access their assigned departmental shares but were prevented from accessing other departments' folders.
+
+File changes were also consistent across different users accessing the same shared folder.
