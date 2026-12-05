@@ -6,9 +6,9 @@ I'm building my own Active Directory environment using Windows Server 2022 so I 
 
 I want to create a small company-style network where I can practise tasks that would normally be carried out by an IT support or second-line technician.
 
-I'm building it up gradually, starting with the server and Active Directory, then moving on to users, groups, permissions, Group Policy and PowerShell.
+I'm building it up gradually, starting with the server and Active Directory, and will cover users, groups, permissions, Group Policy and PowerShell.
 
-I'd also like to connect the environment to Microsoft Entra ID later so I can get some experience with a hybrid setup 
+I have joined the lab to Entra to practice hybrid administration
 
 ## My Lab Setup
 
@@ -24,9 +24,7 @@ I'm using:
 - Opnsense Fire Wall on a Virtual Machine 
 - Entra-Joined hybrid environment
 
-## What I Want to Practise
-
-As the project develops, I want to cover:
+## Covering
 
 - Installing and managing Active Directory.
 - Setting up and understanding DNS.
@@ -70,6 +68,3 @@ I've since connected my Entra tenant to my Active Directory, and set up a window
 
 There is still plenty to build and test, so I'll keep updating this project as I work through each stage.
 
-## Project Notes
-
-I'll use this repository to keep track of what I've done, any problems I've come across, how I've fixed them and what I've learned along the way.
