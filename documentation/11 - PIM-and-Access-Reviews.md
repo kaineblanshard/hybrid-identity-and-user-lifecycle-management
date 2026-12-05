@@ -1,6 +1,6 @@
 # PIM and Access Reviews
 
-## Privileged Identity Management (PIM)
+ Privileged Identity Management (PIM)
 
 - Created an eligible Reports Reader role assignment for a test user.
 - Configured activation requirements, including MFA and approval.
@@ -10,7 +10,7 @@
 - Revoked the active role assignment.
 - Checked the audit logs to confirm the revocation.
 
-## Access Reviews
+ Access Reviews
 
 - Created an Access Review for the IT GG security group.
 - Set up a recurring review.
