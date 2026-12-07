@@ -1,0 +1,35 @@
+# 03 - Hybrid synchronisation issue
+
+Today I practised troubleshooting Microsoft Entra Connect by creating a problem in my lab and investigating why a new user wasn't appearing in Entra ID.
+
+#1. Created a test OU and user
+
+- Created a new OU called `Synchronization-Test` under `Corp`.
+- Created a test user called Robert Green inside the OU.
+- Used PowerShell to check the user's location in Active Directory.
+
+# 2. Created a synchronisation issue
+
+- Opened Microsoft Entra Connect.
+- Went to Customize Synchronization Options.
+- Opened Domain and OU Filtering.
+- Unticked the `Synchronization-Test` OU.
+- Completed the configuration wizard.
+
+# 3. Tested the issue
+
+Ran an initial synchronisation using PowerShell:
+
+Start-ADSyncSyncCycle -PolicyType Initial
+
+Checked Entra ID and confirmed that Robert Green wasn't appearing.
+
+I also opened Synchronization Service Manager and checked the Operations tab to review the synchronisation results.
+
+# 4. Fixed the issue
+
+- Returned to the Entra Connect configuration wizard.
+- Went back into Domain and OU Filtering.
+- Ticked the `Synchronization-Test` OU again.
+- Completed the configuration.
+- Ran another initial synchronisation.
