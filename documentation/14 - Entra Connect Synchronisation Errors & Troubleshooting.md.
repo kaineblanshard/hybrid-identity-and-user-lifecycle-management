@@ -1,0 +1,38 @@
+# Entra Connect Synchronisation Errors & Troubleshooting
+
+# Overview
+
+This exercise focused on identifying and resolving synchronisation errors between on-premises Active Directory and Microsoft Entra ID using Microsoft Entra Connect.
+
+The aim was to understand how individual attribute errors affect synchronisation and how to investigate them.
+
+#1. Duplicate proxyAddresses
+
+I created two test accounts:
+
+- SyncOwner
+- SyncConflict
+
+Both accounts were assigned the same proxyAddresses attribute in AD
+
+`SMTP:sync.test@kbtechnology.uk`
+
+After running a delta synchronisation, Entra Connect reported an `AttributeValueMustBeUnique` error.
+
+I checked Synchronization Service Manager and checked the export report to see what the conflicting attribute was
+
+*What I learned:*
+
+- Entra ID requires email proxy addresses to be unique.
+- Both user accounts could still exist in Entra ID.
+- The conflicting email address could not be assigned to both users.
+- An attribute conflict does not necessarily prevent the entire user account from synchronising.
+-I removed the duplicate proxy address from the account that synchronization service manager listed as the conflict and on the next sync this was successful. 
+
+# 2. Invalid UPN
+
+I also discovered an existing test account with an invalid User Principal Name from a while ago when looking at Entra Connect Health, and could see this in Synchronization Service Manager
+
+I corrected the UPN in Active Directory and ran another delta sync cycle to test whether the error was resolved.
+
+I also checked Entra Connect Health in the Entra portal, which hadn't updated yet 
